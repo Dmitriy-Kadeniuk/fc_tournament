@@ -141,6 +141,48 @@
       "photo": "img/players/fernandez.jpg",
       "credit": "Bryan Berlin, CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Enzo_Fernandez_Argentina_v_Egypt_7_July_2026-127_%28cropped%29.jpg"
+    },
+    {
+      "name": "Жереми Доку",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Илиман Ндиай",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Эллиот Андерсон",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Дезире Дуэ",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Мика Годтс",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Магнес Аклиуш",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Жоао Невеш",
+      "photo": "",
+      "credit": "",
+      "source": ""
     }
   ],
   "rounds": [
@@ -323,11 +365,74 @@
         {
           "home": "mc",
           "away": "psg",
-          "homeGoals": null,
-          "awayGoals": null,
+          "homeGoals": 5,
+          "awayGoals": 5,
           "technical": false,
-          "homeStats": [],
-          "awayStats": []
+          "homeStats": [
+            {
+              "player": "Эрлинг Холанд",
+              "goals": 3,
+              "assists": 1
+            },
+            {
+              "player": "Райан Шерки",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "player": "Антуан Семеньо",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "player": "Жереми Доку",
+              "goals": 0,
+              "assists": 1
+            },
+            {
+              "player": "Илиман Ндиай",
+              "goals": 0,
+              "assists": 1
+            },
+            {
+              "player": "Эллиот Андерсон",
+              "goals": 0,
+              "assists": 1
+            }
+          ],
+          "awayStats": [
+            {
+              "player": "Дезире Дуэ",
+              "goals": 2,
+              "assists": 1
+            },
+            {
+              "player": "Мика Годтс",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "player": "Хвича Кварацхелия",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "player": "Магнес Аклиуш",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "player": "Усман Дембеле",
+              "goals": 0,
+              "assists": 3
+            },
+            {
+              "player": "Жоао Невеш",
+              "goals": 0,
+              "assists": 1
+            }
+          ],
+          "postponed": false
         }
       ],
       "circle": 1
