@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Турнир ФС27</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='white'/%3E%3Cpath d='M9 7h14v4.500H14v3.500h8v4.500h-8V25H9z' fill='%230b0b0e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0e;--s1:#16161b;--s2:#212128;--line:#2b2b33;--ink:#f6f6f8;--soft:#a3a3b0;--r:28px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Onest,system-ui,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2{font-weight:700;letter-spacing:-.03em;line-height:1.1}h2{font-size:26px}h3{font-size:19px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+img{display:block;max-width:100%}
+.soft{color:var(--soft)}small{font-size:14px}
+.w{max-width:1200px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left))}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+header b{font-size:21px;letter-spacing:-.03em;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav{display:flex;gap:2px;background:var(--s1);border-radius:99px;padding:4px}
+nav a{color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;padding:11px 20px;border-radius:99px;min-height:44px;transition:color .15s}
+nav a:hover{color:var(--ink)}nav a[aria-current]{background:var(--ink);color:var(--bg)}
+main{padding-block:12px 64px}
+.stack{display:grid;gap:20px}
+.top{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px}
+.card{background:var(--s1);border-radius:var(--r);padding:26px}
+.duo{position:relative;overflow:hidden;isolation:isolate;background:var(--s1)}
+.duo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,color-mix(in srgb,var(--a) 78%,#000) 0%,color-mix(in srgb,var(--a) 26%,var(--s1)) 42%,color-mix(in srgb,var(--b) 26%,var(--s1)) 58%,color-mix(in srgb,var(--b) 78%,#000) 100%)}
+.ghost{position:absolute;height:auto;z-index:-1;opacity:.13;width:46%;top:50%;translate:0 -50%;pointer-events:none}
+.hero{border-radius:36px;padding:32px;min-height:450px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.hero .ghost.l{left:-13%}.hero .ghost.r{right:-13%}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;text-align:center}
+.duel img{margin:auto;height:clamp(84px,12vw,148px);width:auto;filter:drop-shadow(0 10px 22px #0007)}
+.duel h3{margin-top:14px;font-size:clamp(16px,2vw,21px)}.duel p{font-size:14px;color:#ffffffc9;overflow-wrap:anywhere}
+.big{font-size:clamp(56px,9vw,116px);font-weight:800;letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big i{font-style:normal;opacity:.45;margin-inline:.04em}
+.tag{display:inline-block;background:#ffffff24;border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 32px;font-size:15px}
+.sc ul:last-child{text-align:right}.sc li{padding:2px 0}.sc span{color:#ffffffbd}
+.star{position:relative;overflow:hidden;border-radius:36px;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;min-height:450px;background:linear-gradient(170deg,var(--a),color-mix(in srgb,var(--b) 75%,#000))}
+.star>img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%;z-index:-2}
+.star::after{content:"";position:absolute;inset:35% 0 0;z-index:-1;background:linear-gradient(transparent,color-mix(in srgb,var(--b) 45%,#000) 80%)}
+.star>.crest{position:absolute;top:24px;right:24px;height:62px;width:auto}
+.star .no{position:absolute;z-index:-2;inset:6% 12% 42%;display:grid;place-items:center}.star .no img{height:min(100%,215px);width:auto;filter:drop-shadow(0 14px 26px #0006)}
+.star h2{font-size:32px;margin-top:6px}.star p{color:#ffffffd6;font-weight:500}
+.nums{display:flex;gap:28px;margin-top:14px}.nums b{display:block;font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1.1}.nums span{font-size:14px;color:#ffffffc9}
+.h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.h a{color:var(--soft);font-weight:600;font-size:15px;text-decoration:none;padding:10px 0}.h a:hover{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-weight:500;font-size:14px;color:var(--soft);padding:8px 6px;text-align:center}
+td{text-align:center;padding:11px 6px;border-top:1px solid var(--line);color:var(--soft)}
+th:nth-child(2),td:nth-child(2){text-align:left;width:44%}td:first-child{font-weight:700;color:var(--ink);width:36px}
+td:last-child{font-size:21px;font-weight:800;color:var(--ink)}
+.club{display:flex;align-items:center;gap:14px;color:var(--ink)}.club img{height:40px;width:32px;object-fit:contain;flex:none}
+.club b{display:block;font-weight:600;line-height:1.2}.club span span{display:block;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.form{display:flex;gap:5px;justify-content:center}.form i{width:9px;height:9px;border-radius:9px;background:#4b4b57}.form .w1{background:#3ddc84}.form .l1{background:#ff5a5f}.form .d1{background:#d9d9e0}
+.pl{display:grid;grid-template-columns:28px 52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.pl:first-of-type{border:0}.pl>b{font-size:26px;font-weight:800;letter-spacing:-.03em}.pl>span:first-child{color:var(--soft);font-weight:600}
+.pl strong{display:block;font-weight:600;line-height:1.25}
+.av{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 10%;background:linear-gradient(140deg,var(--a),var(--b));display:grid;place-items:center;font-weight:700;font-size:16px;color:#fff}
+@media(min-width:901px){.two .star>img.ph{left:auto;right:0;width:68%;object-position:50% 20%;mask-image:linear-gradient(90deg,transparent,#000 45%)}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:20px}
+.game{border-radius:var(--r);padding:24px;display:grid;gap:20px;align-content:start}
+.game .duel img{height:76px}.game .duel h3{font-size:16px;margin-top:10px}.game .big{font-size:46px}.game .sc{border-top:1px solid #ffffff26;padding-top:14px;font-size:14px}
+.game>.tag{justify-self:center}
+.circles{display:flex;flex-wrap:wrap;gap:16px 36px}.circles span{display:block;font-size:14px;margin-bottom:8px}.rn{width:46px;padding:0}
+.ch{margin-top:12px}.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:16px}.cal .card{padding:20px 22px}.cal .h{margin-bottom:6px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) 28px 40px 28px minmax(0,1fr);gap:8px;align-items:center;padding:10px 0;font-size:14px;font-weight:500;line-height:1.2}
+.cal .ln{border-top:1px solid var(--line)}.ln span:first-child{text-align:right}.ln img{height:32px;width:28px;object-fit:contain}.ln b{text-align:center;font-size:17px;font-weight:800}.ln small{grid-column:1/-1;text-align:center;color:var(--soft);font-weight:400}
+.soon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.soon .duo{border-radius:20px;padding:12px 14px}.soon .ln{font-weight:600;font-size:15px}.soon .ln img{height:42px;width:32px}.soon .ln{grid-template-columns:minmax(0,1fr) 32px 16px 32px minmax(0,1fr)}.soon .soft{color:#fff}
+.ct{width:230px}.nick{display:flex;align-items:center;gap:4px}.nick button{display:inline-flex;align-items:center;gap:6px;background:transparent;color:#fff;padding:0 12px;font-size:14px}.nick button:hover{background:#ffffff24}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-weight:600;font-size:15px;color:var(--ink);background:var(--s2);border:0;border-radius:99px;min-height:44px;padding:9px 20px;cursor:pointer}
+button:hover{background:#2f2f38}button[aria-pressed=true],button.main{background:var(--ink);color:var(--bg)}button.del{background:transparent;color:#ff8a8e}button:disabled{opacity:.5}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.tc{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r);padding:26px;min-height:270px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 82%,#000),color-mix(in srgb,var(--b) 72%,#000))}
+.tc .ghost{right:-14%;width:62%;opacity:.16;top:52%}.tc>img:not(.ghost){height:92px;width:auto;align-self:start;filter:drop-shadow(0 8px 16px #0006)}
+.tc h3{font-size:25px}.tc p{color:#ffffffd6;overflow-wrap:anywhere}.tc .nums{margin-top:12px}.tc .nums b{font-size:26px}
+footer{padding-top:28px;font-size:13px;color:var(--soft)}footer a{color:inherit}summary{cursor:pointer;min-height:32px}
+a{color:var(--ink)}:focus-visible{outline:3px solid #8fb4ff;outline-offset:3px}
+.empty{color:var(--soft);padding:14px 0}
+/* выпадающие списки */
+.sel{position:relative;display:block}.sel>select{display:none}
+.sel>button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;font-size:16px;font-weight:500;background:var(--s2);border:1px solid #3a3a45;border-radius:14px;min-height:46px;padding:7px 14px}
+.sel>button:hover,.sel>button[aria-expanded=true]{background:#2a2a33;border-color:#5a5a68}
+.sel>button>span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sel>button>svg{flex:none;transition:rotate .15s}.sel>button[aria-expanded=true]>svg{rotate:180deg}
+.sel img{height:28px;width:24px;object-fit:contain;flex:none}
+.sel ul{position:absolute;z-index:8;top:calc(100% + 8px);left:0;right:0;min-width:210px;max-height:320px;overflow-y:auto;overscroll-behavior:contain;background:#25252d;border:1px solid #3a3a45;border-radius:20px;padding:6px;box-shadow:0 20px 50px #000b;scrollbar-width:thin;scrollbar-color:#555563 transparent}
+.sel ul.up{top:auto;bottom:calc(100% + 8px)}
+.sel li{display:flex;align-items:center;gap:10px;min-height:44px;padding:7px 12px;border-radius:14px;cursor:pointer;color:var(--ink);font-size:15px;font-weight:500;line-height:1.2}
+.sel li.on{background:#3a3a46}.sel li[aria-selected=true]{font-weight:700}.sel li[aria-selected=true]::after{content:"";margin-left:auto;flex:none;width:11px;height:6px;border:solid var(--ink);border-width:0 0 2.5px 2.5px;rotate:-45deg;translate:0 -2px}
+/* управление */
+.adm{max-width:900px;display:grid;gap:20px}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row>label{flex:1 1 160px}.row>.fit{flex:0 0 auto}
+label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--soft)}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--s2);border:1px solid #3a3a45;border-radius:14px;min-height:46px;padding:8px 14px;width:100%}
+input[type=color]{width:56px;padding:5px}input[type=checkbox]{width:22px;min-height:22px;accent-color:#fff}
+input[type=number]{appearance:textfield;-moz-appearance:textfield;text-align:center}input::-webkit-inner-spin-button{appearance:none}
+.check{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.em{display:grid;grid-template-columns:minmax(0,1fr) 60px 60px minmax(0,1fr);gap:10px}.st{display:grid;gap:8px;align-content:start}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) 50px 50px 40px;gap:6px}.sr input{padding-inline:10px}.sr button{padding:0}
+.me{display:grid;gap:14px}ol{margin:8px 0 0;padding-left:22px}
+#bar{position:fixed;left:50%;translate:-50% 0;bottom:20px;z-index:7;width:min(920px,calc(100% - 24px));background:#2a2a33;border-radius:24px;box-shadow:0 16px 50px #000a}
+#bar .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px 12px 22px}#bar span{flex:1 1 220px;font-weight:600;font-size:15px}#bar button:not(.main){background:#3b3b46}
+[hidden]{display:none!important}
+@media(max-width:900px){.soon{grid-template-columns:minmax(0,1fr)}.top,.two{grid-template-columns:minmax(0,1fr)}.star{min-height:400px}}
+@media(max-width:700px){main{padding-bottom:110px}.pl{grid-template-columns:18px 48px minmax(0,1fr) auto;gap:12px}header .w{height:58px}.w{padding-inline:14px}
+nav{position:fixed;z-index:6;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));background:#25252d;box-shadow:0 12px 40px #000a}nav a{flex:1 1 auto;text-align:center;padding-inline:6px;font-size:14px}
+header{backdrop-filter:none;background:var(--bg)}#bar{bottom:84px}
+.hero{min-height:390px;padding:22px 16px;border-radius:28px}.star{border-radius:28px}.card{padding:20px 16px;border-radius:24px}.duel{gap:8px}.sc{gap:8px 14px;font-size:14px}
+.game{padding:20px 14px}.game .duel img{height:64px}.game .big{font-size:44px}
+th,td{padding-inline:3px;font-size:14px}.club{gap:10px}.club img{height:34px;width:26px}.fc{display:none}
+.em{grid-template-columns:minmax(0,1fr) 60px}.em .sel{grid-column:1}.em .g1{grid-area:1/2}.em .g2{grid-area:2/2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><b id="title">Турнир ФС27</b><nav aria-label="Разделы"><a href="#home">Обзор</a><a href="#games">Матчи</a><a href="#stats">Статистика</a><a href="#teams">Команды</a></nav></div></header>
+<main id="app" class="w"><p class="empty">Загружаю данные турнира…</p></main>
+<div id="bar" hidden></div>
+<input type="file" id="file" accept=".json,application/json" hidden aria-label="Файл tournament.json">
+
+<!-- Копия данных для просмотра файла с диска. На сайте данные берутся из data/tournament.json -->
+<script type="application/json" id="demo">{"tournament":{"title":"Турнир ФС27","pointsWin":3,"pointsDraw":1},"teams":[{"id":"mu","name":"Манчестер Юнайтед","owner":"razvyazov08","color":"#da291c","color2":"#5c0a10","logo":"img/clubs/manchester-united.png","withdrawn":false},{"id":"mc","name":"Манчестер Сити","owner":"Amoterassu","color":"#6cabdd","color2":"#1c2c5b","logo":"img/clubs/manchester-city.png","withdrawn":false},{"id":"psg","name":"Пари Сен-Жермен","owner":"Rushbornixx","color":"#17428c","color2":"#08142f","logo":"img/clubs/paris-saint-germain.png","withdrawn":false},{"id":"barca","name":"Барселона","owner":"MikhailObrezkin","color":"#a50044","color2":"#004d98","logo":"img/clubs/fc-barcelona.png","withdrawn":false},{"id":"liv","name":"Ливерпуль","owner":"Матвей","color":"#6b0a19","color2":"#1c0508","logo":"img/clubs/liverpool-fc.png","withdrawn":false},{"id":"atm","name":"Атлетико Мадрид","owner":"rcceverest","color":"#b02a1c","color2":"#1f2556","logo":"img/clubs/atletico-de-madrid.png","withdrawn":false},{"id":"rma","name":"Реал Мадрид","owner":"","color":"#a98a3a","color2":"#2b2412","logo":"img/clubs/real-madrid.png","withdrawn":true}],"footballers":[{"name":"Ламин Ямаль","photo":"img/players/yamal.jpg","credit":"Bryan Berlin, CC BY-SA 4.0","source":"https://commons.wikimedia.org/wiki/File:Lamine_Yamal_Argentina_v_Spain_19_July_2026-144_%28cropped%29.jpg"},{"name":"Карим Адейеми","photo":"img/players/adeyemi.jpg","credit":"Werner100359, CC BY-SA 4.0","source":"https://commons.wikimedia.org/wiki/File:FC_RB_Salzburg_gegen_SK_Sturm_Graz_%282022-03-13%29_56_%28cropped%29.jpg"},{"name":"Фермин Лопес","photo":"img/players/fermin.jpg","credit":"Biso, CC BY 4.0","source":"https://commons.wikimedia.org/wiki/File:Ferm%C3%ADn_L%C3%B3pez_%28cropped%29.jpg"},{"name":"Усман Дембеле","photo":"img/players/dembele.jpg","credit":"Bryan Berlin, CC BY-SA 4.0","source":"https://commons.wikimedia.org/wiki/File:Ousmane_Dembele_France_v_Senegal_16_June_2026-341_%28cropped%29.jpg"},{"name":"Хвича Кварацхелия","photo":"img/players/kvaratskhelia.jpg","credit":"Paté kroute, CC0","source":"https://commons.wikimedia.org/wiki/File:Kvaratskhelia_asse_psg_2425.png"},{"name":"Брайан Мбемо","photo":"img/players/mbeumo.jpg","credit":"AFC Bournemouth, CC BY 3.0","source":"https://commons.wikimedia.org/wiki/File:Bryan_Mbeumo_00-02-31.18.png"},{"name":"Матеус Кунья","photo":"img/players/cunha.jpg","credit":"Bryan Berlin, CC BY-SA 4.0","source":"https://commons.wikimedia.org/wiki/File:Matheus_Cunha_Brazil_V_Morocco_13_June_2026-178_%28cropped%29.jpg"},{"name":"Юри Тилеманс","photo":"img/players/tielemans.jpg","credit":"Bryan Berlin, CC BY-SA 4.0","source":"https://commons.wikimedia.org/wiki/File:Youri_Tielemans_USMNT_v_Belgium_Mar_28_2026-20_%28cropped%29.jpg"},{"name":"Эрлинг Холанд","photo":"img/players/holand.jpg","credit":"Bryan Berlin, CC BY-SA 4.0","source":"https://commons.wikimedia.org/wiki/File:Erling_Haaland_France_v_Norway_26_June_26-008_%28cropped%29.jpg"},{"name":"Антуан Семеньо","photo":"img/players/semenyo.jpg","credit":"Bryan Berlin, CC BY-SA 4.0","source":"https://commons.wikimedia.org/wiki/File:Antoine_Semenyo_England_v_Ghana_23_June_2026-209_%28cropped2%29.jpg"},{"name":"Райан Шерки","photo":"img/players/cherki.jpg","credit":"Bryan Berlin, CC BY-SA 4.0","source":"https://commons.wikimedia.org/wiki/File:Rayan_Cherki_France_v_Senegal_16_June_2026-497_%28cropped%29.jpg"},{"name":"Энцо Фернандес","photo":"img/players/fernandez.jpg","credit":"Bryan Berlin, CC BY-SA 4.0","source":"https://commons.wikimedia.org/wiki/File:Enzo_Fernandez_Argentina_v_Egypt_7_July_2026-127_%28cropped%29.jpg"}],"rounds":[{"name":"Тур 1","date":"","matches":[{"home":"barca","away":"psg","homeGoals":4,"awayGoals":2,"technical":false,"homeStats":[{"player":"Ламин Ямаль","goals":3,"assists":1},{"player":"Карим Адейеми","goals":1,"assists":0},{"player":"Фермин Лопес","goals":0,"assists":1}],"awayStats":[{"player":"Усман Дембеле","goals":1,"assists":1},{"player":"Хвича Кварацхелия","goals":1,"assists":0}]},{"home":"mu","away":"mc","homeGoals":4,"awayGoals":1,"technical":false,"homeStats":[{"player":"Брайан Мбемо","goals":3,"assists":1},{"player":"Матеус Кунья","goals":1,"assists":2},{"player":"Юри Тилеманс","goals":0,"assists":1}],"awayStats":[{"player":"Эрлинг Холанд","goals":1,"assists":0},{"player":"Антуан Семеньо","goals":0,"assists":1}]},{"home":"atm","away":"liv","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[],"postponed":true}],"circle":1},{"name":"Тур 2","date":"","matches":[{"home":"mc","away":"psg","homeGoals":5,"awayGoals":0,"technical":false,"homeStats":[{"player":"Эрлинг Холанд","goals":4,"assists":1},{"player":"Райан Шерки","goals":0,"assists":3},{"player":"Энцо Фернандес","goals":0,"assists":1},{"player":"Антуан Семеньо","goals":1,"assists":0}],"awayStats":[]},{"home":"barca","away":"atm","homeGoals":3,"awayGoals":0,"technical":true,"homeStats":[],"awayStats":[]},{"home":"mu","away":"rma","homeGoals":3,"awayGoals":0,"technical":true,"homeStats":[],"awayStats":[]},{"home":"liv","away":"mu","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[],"postponed":true}],"circle":1},{"name":"Тур 3","date":"","matches":[{"home":"liv","away":"atm","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"mu","away":"barca","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"mc","away":"psg","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]}],"circle":1},{"name":"Тур 4","date":"","matches":[{"home":"psg","away":"mu","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"barca","away":"liv","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"atm","away":"mc","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]}],"circle":1},{"name":"Тур 5","date":"","matches":[{"home":"mu","away":"atm","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"mc","away":"barca","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"psg","away":"liv","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]}],"circle":1},{"name":"Тур 6","date":"","matches":[{"home":"barca","away":"mu","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"liv","away":"mc","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"atm","away":"psg","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]}],"circle":2},{"name":"Тур 7","date":"","matches":[{"home":"psg","away":"barca","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"mc","away":"atm","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"mu","away":"liv","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]}],"circle":2},{"name":"Тур 8","date":"","matches":[{"home":"barca","away":"atm","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"mu","away":"mc","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"liv","away":"psg","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]}],"circle":2},{"name":"Тур 9","date":"","matches":[{"home":"mc","away":"barca","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"atm","away":"liv","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"psg","away":"mu","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]}],"circle":2},{"name":"Тур 10","date":"","matches":[{"home":"liv","away":"barca","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"mu","away":"atm","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"psg","away":"mc","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]}],"circle":2},{"name":"Тур 11","date":"","matches":[{"home":"barca","away":"mu","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"liv","away":"mc","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"atm","away":"psg","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]}],"circle":3},{"name":"Тур 12","date":"","matches":[{"home":"psg","away":"barca","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"mc","away":"atm","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"mu","away":"liv","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]}],"circle":3},{"name":"Тур 13","date":"","matches":[{"home":"barca","away":"mc","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"atm","away":"mu","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"liv","away":"psg","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]}],"circle":3},{"name":"Тур 14","date":"","matches":[{"home":"atm","away":"barca","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"mc","away":"liv","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"mu","away":"psg","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]}],"circle":3},{"name":"Тур 15","date":"","matches":[{"home":"barca","away":"liv","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"mc","away":"mu","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]},{"home":"psg","away":"atm","homeGoals":null,"awayGoals":null,"technical":false,"homeStats":[],"awayStats":[]}],"circle":3}]}</script>
+<script>
+{
+const DATA_URL='data/tournament.json';
+const CLUBS=[["arsenal-fc","Arsenal FC"],["aston-villa","Aston Villa"],["chelsea-fc","Chelsea FC"],["everton-fc","Everton FC"],["liverpool-fc","Liverpool FC"],["manchester-city","Manchester City"],["manchester-united","Manchester United"],["newcastle-united","Newcastle United"],["tottenham-hotspur","Tottenham Hotspur"],["athletic-bilbao","Athletic Bilbao"],["atletico-de-madrid","Atlético de Madrid"],["fc-barcelona","FC Barcelona"],["real-betis-balompie","Real Betis Balompié"],["real-madrid","Real Madrid"],["real-sociedad","Real Sociedad"],["sevilla-fc","Sevilla FC"],["valencia-cf","Valencia CF"],["villarreal-cf","Villarreal CF"],["ac-milan","AC Milan"],["acf-fiorentina","ACF Fiorentina"],["as-roma","AS Roma"],["atalanta-bc","Atalanta BC"],["inter-milan","Inter Milan"],["juventus-fc","Juventus FC"],["ss-lazio","SS Lazio"],["ssc-napoli","SSC Napoli"],["bayer-04-leverkusen","Bayer 04 Leverkusen"],["bayern-munich","Bayern Munich"],["borussia-dortmund","Borussia Dortmund"],["eintracht-frankfurt","Eintracht Frankfurt"],["rb-leipzig","RB Leipzig"],["as-monaco","AS Monaco"],["olympique-lyon","Olympique Lyon"],["olympique-marseille","Olympique Marseille"],["paris-saint-germain","Paris Saint-Germain"]];
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hex=(c,d)=>/^#[0-9a-f]{6}$/i.test(c)?c:d;
+const uid=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c;
+const count=(n,...f)=>`${n} ${plural(n,...f)}`;
+
+/* ---------- данные ---------- */
+let D, base='', local=location.protocol==='file:', loadError='';
+let gameRound=null, calTeam='', sec='matches', cur=0, msg=null, busy=false, conflict=null;
+const str=(v,d='')=>typeof v==='string'||typeof v==='number'?String(v):d;
+const goals=v=>v===null||v===undefined||v===''||!Number.isFinite(+v)?null:Math.min(99,Math.max(0,Math.trunc(+v)));
+const arr=v=>Array.isArray(v)?v.filter(x=>x!==null&&x!==undefined):[];
+const path=v=>/^img\/[\w\-./]+$/.test(str(v))&&!str(v).includes('..')?str(v):'';
+const stats=v=>arr(v).map(p=>({player:str(p.player),goals:goals(p.goals)??0,assists:goals(p.assists)??0}));
+function normalize(x){
+  if(!x||typeof x!=='object'||!Array.isArray(x.teams)||!Array.isArray(x.rounds)) throw new Error('В файле нет списков teams и rounds.');
+  const t=x.tournament||{};
+  return {tournament:{title:str(t.title,'Турнир'),pointsWin:goals(t.pointsWin)??3,pointsDraw:goals(t.pointsDraw)??1},
+    teams:arr(x.teams).map(t=>({id:str(t.id)||uid(),name:str(t.name),owner:str(t.owner),color:hex(t.color,'#3b5bdb'),color2:hex(t.color2,'#1c1c40'),logo:path(t.logo),withdrawn:!!t.withdrawn})),
+    footballers:arr(x.footballers).map(f=>({name:str(f.name),photo:path(f.photo),credit:str(f.credit),source:str(f.source)})),
+    rounds:arr(x.rounds).map(r=>({name:str(r.name),date:str(r.date),circle:goals(r.circle)??0,matches:arr(r.matches).map(m=>({home:str(m.home),away:str(m.away),homeGoals:goals(m.homeGoals),awayGoals:goals(m.awayGoals),technical:!!m.technical,postponed:!!m.postponed,homeStats:stats(m.homeStats),awayStats:stats(m.awayStats)}))}))};
+}
+const setData=x=>{D=normalize(x);base=JSON.stringify(D);cur=Math.max(0,nextRound());gameRound=null};
+const dirty=()=>D&&JSON.stringify(D)!==base;
+const nextRound=()=>{const i=D.rounds.findIndex(r=>r.matches.some(m=>!played(m)&&!m.postponed));return i<0?D.rounds.length-1:i};
+const team=id=>D.teams.find(t=>t.id===id);
+const played=m=>m.homeGoals!==null&&m.awayGoals!==null;
+function fmtDate(s){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('ru-RU',{day:'numeric',month:'long'}):''}
+function standings(){
+  const {pointsWin:W,pointsDraw:N}=D.tournament,s=new Map(D.teams.map(t=>[t.id,{t,g:0,w:0,d:0,l:0,gf:0,ga:0,p:0,form:[]}]));
+  for(const r of D.rounds)for(const m of r.matches){const a=s.get(m.home),b=s.get(m.away);if(!played(m)||!a||!b||a===b)continue;
+    for(const [x,f,g] of [[a,m.homeGoals,m.awayGoals],[b,m.awayGoals,m.homeGoals]]){x.g++;x.gf+=f;x.ga+=g;if(f>g){x.w++;x.p+=W;x.form.push('w1')}else if(f===g){x.d++;x.p+=N;x.form.push('d1')}else{x.l++;x.form.push('l1')}}}
+  return [...s.values()].filter(x=>!x.t.withdrawn).sort((a,b)=>b.p-a.p||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||a.t.name.localeCompare(b.t.name,'ru'));
+}
+function players(key){
+  const s=new Map();
+  for(const r of D.rounds)for(const m of r.matches)for(const [id,l] of [[m.home,m.homeStats],[m.away,m.awayStats]])for(const p of l){
+    if(!p.player)continue;const k=id+'|'+p.player,x=s.get(k)||{name:p.player,t:team(id),goals:0,assists:0};x.goals+=p.goals;x.assists+=p.assists;s.set(k,x)}
+  const o=key==='goals'?'assists':'goals';
+  return [...s.values()].filter(x=>x[key]).sort((a,b)=>b[key]-a[key]||b[o]-a[o]||a.name.localeCompare(b.name,'ru'));
+}
+
+/* ---------- части страницы ---------- */
+const cv=(a,b)=>`style="--a:${hex(a,'#444450')};--b:${hex(b,'#26262e')}"`;
+const tv=t=>cv(t?.color,t?.color2);
+const crest=(t,cls='')=>t?.logo?`<img class="${cls}" src="${esc(t.logo)}" alt="" width="139" height="181">`:'';
+const photo=n=>D.footballers.find(f=>f.name===n)?.photo;
+const avatar=p=>{const s=photo(p.name);return s?`<img class="av" ${tv(p.t)} src="${esc(s)}" alt="">`:`<span class="av" ${tv(p.t)} aria-hidden="true">${esc(p.name.split(' ').map(w=>w[0]).join('').slice(0,2))}</span>`};
+const club=t=>`<div class="club">${crest(t)}<span><b>${esc(t?.name||'Не выбрана')}</b><span>${esc(t?.owner||'Без игрока')}</span></span></div>`;
+function scorers(m){
+  if(!played(m)||m.technical)return '';
+  const side=(l,g)=>{const n=g-l.reduce((s,p)=>s+p.goals,0);return '<ul>'+l.filter(p=>p.player&&(p.goals||p.assists)).map(p=>`<li><b>${esc(p.player)}</b> <span>${[p.goals&&count(p.goals,'гол','гола','голов'),p.assists&&count(p.assists,'передача','передачи','передач')].filter(Boolean).join(', ')}</span></li>`).join('')+(n>0&&l.length?`<li><span>Автор не указан: ${count(n,'гол','гола','голов')}</span></li>`:'')+'</ul>'};
+  return m.homeStats.length||m.awayStats.length?`<div class="sc">${side(m.homeStats,m.homeGoals)}${side(m.awayStats,m.awayGoals)}</div>`:'';
+}
+const duel=m=>{const h=team(m.home),a=team(m.away),s=t=>`<div>${crest(t)}<h3>${esc(t?.name||'Не выбрана')}</h3><p>${esc(t?.withdrawn?'Снялся с турнира':t?.owner||'Без игрока')}</p></div>`;
+  return `<div class="duel">${s(h)}<div class="big">${played(m)?`${m.homeGoals}<i>:</i>${m.awayGoals}`:'<i>vs</i>'}</div>${s(a)}</div>`};
+const game=m=>`<article class="duo game" ${cv(team(m.home)?.color,team(m.away)?.color)}>${duel(m)}${m.technical?'<span class="tag">Техническое поражение</span>':m.postponed&&!played(m)?'<span class="tag">Матч перенесён</span>':''}${scorers(m)}</article>`;
+const line=m=>{const h=team(m.home),a=team(m.away),p=played(m);
+  return `<div class="ln"><span>${esc(h?.name||'Не выбрана')}</span>${crest(h)}<b class="${p?'':'soft'}">${p?`${m.homeGoals}:${m.awayGoals}`:'–'}</b>${crest(a)}<span>${esc(a?.name||'Не выбрана')}</span>${m.technical?'<small>Техническое поражение</small>':m.postponed&&!p?'<small>Матч перенесён</small>':''}</div>`};
+const plist=(l,key)=>l.map((p,i)=>`<div class="pl"><span>${i+1}</span>${avatar(p)}<span><strong>${esc(p.name)}</strong><small class="soft">${esc(p.t?.name||'')}</small></span><b>${p[key]}</b></div>`).join('')||'<p class="empty">Пока никого нет.</p>';
+function star(p,label){
+  if(!p)return '';const s=photo(p.name);
+  return `<article class="star" ${tv(p.t)}>${s?`<img class="ph" src="${esc(s)}" alt="${esc(p.name)}">${crest(p.t,'crest')}`:`<div class="no">${crest(p.t)}</div>`}<p>${label}</p><h2>${esc(p.name)}</h2><p>${esc(p.t?.name||'')}</p><div class="nums"><div><b>${p.goals}</b><span>${plural(p.goals,'гол','гола','голов')}</span></div><div><b>${p.assists}</b><span>${plural(p.assists,'передача','передачи','передач')}</span></div></div></article>`;
+}
+
+const COPY='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M15 5.500A2.500 2.500 0 0 0 12.500 4h-6A2.500 2.500 0 0 0 4 6.500v6A2.500 2.500 0 0 0 5.500 15"/></svg>';
+async function copyNick(b,text){
+  let ok=true;
+  try{await navigator.clipboard.writeText(text)}catch{const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();ok=document.execCommand('copy');t.remove();b.focus()}
+  const s=b.querySelector('span');s.textContent=ok?'Скопировано':'Не удалось';clearTimeout(b.timer);b.timer=setTimeout(()=>{s.textContent=''},1800);
+}
+
+/* ---------- вкладки ---------- */
+function viewHome(){
+  const all=D.rounds.flatMap(r=>r.matches.map(m=>({r,m}))).filter(x=>played(x.m)),real=all.filter(x=>!x.m.technical),lastR=(real.at(-1)||all.at(-1))?.r;
+  const main=(real.length?real:all).filter(x=>x.r===lastR).sort((a,b)=>b.m.homeGoals+b.m.awayGoals-a.m.homeGoals-a.m.awayGoals)[0],st=standings(),sc=players('goals');
+  const hero=main?`<article class="duo hero" ${cv(team(main.m.home)?.color,team(main.m.away)?.color)}>${crest(team(main.m.home),'ghost l')}${crest(team(main.m.away),'ghost r')}<div><span class="tag">${esc(main.r.name)}${main.r.date?', '+esc(fmtDate(main.r.date)):''}</span></div>${duel(main.m)}${scorers(main.m)||'<div></div>'}</article>`:'<article class="card"><h2>Матчей пока не было</h2></article>';
+  const nr=D.rounds[nextRound()],soon=nr?nr.matches.filter(m=>!played(m)&&!m.postponed):[];
+  const rest=lastR?lastR.matches.filter(m=>m!==main?.m&&played(m)):[];
+  return `<div class="stack"><div class="${sc.length?'top':'stack'}">${hero}${star(sc[0],'Лучший бомбардир')}</div>
+  ${soon.length?`<section class="card"><div class="h"><h2>Следующий: ${esc(nr.name)}</h2><a href="#games">Весь календарь</a></div><div class="soon">${soon.map(m=>`<div class="duo" ${cv(team(m.home)?.color,team(m.away)?.color)}>${line(m)}</div>`).join('')}</div></section>`:''}
+  <div class="top"><section class="card"><div class="h"><h2>Таблица</h2></div><table><thead><tr><th>№</th><th>Команда</th><th>И</th><th>Мячи</th><th class="fc">Форма</th><th>Очки</th></tr></thead><tbody>${st.map((s,i)=>`<tr><td>${i+1}</td><td>${club(s.t)}</td><td>${s.g}</td><td>${s.gf}:${s.ga}</td><td class="fc"><div class="form" role="img" aria-label="Победы ${s.w}, ничьи ${s.d}, поражения ${s.l}">${s.form.slice(-5).map(f=>`<i class="${f}"></i>`).join('')||'<i></i>'}</div></td><td>${s.p}</td></tr>`).join('')}</tbody></table></section>
+  <section class="card"><div class="h"><h2>Бомбардиры</h2><a href="#stats">Все</a></div>${plist(sc.slice(0,6),'goals')}</section></div>
+  ${rest.length?`<section><div class="h" style="margin-top:16px"><h2>Другие матчи: ${esc(lastR.name)}</h2></div><div class="games">${rest.map(game).join('')}</div></section>`:''}</div>`;
+}
+function viewGames(){
+  const n=D.rounds.length;if(!n)return '<p class="empty">Туров пока нет.</p>';
+  if(gameRound===null||gameRound>=n)gameRound=nextRound();const r=D.rounds[gameRound],circles=[...new Set(D.rounds.map(r=>r.circle))];
+  if(calTeam&&!team(calTeam))calTeam='';
+  const cal=circles.map(c=>{const rs=D.rounds.map((r,i)=>[r,i]).filter(x=>x[0].circle===c);
+    return `${c?`<h3 class="ch">Круг ${c}</h3>`:''}<div class="cal">${rs.map(([r,i])=>{const ms=r.matches.filter(m=>!calTeam||m.home===calTeam||m.away===calTeam);return ms.length?`<section class="card"><div class="h"><h3>${esc(r.name)}</h3><span class="soft">${esc(fmtDate(r.date))||(i===nextRound()&&r.matches.some(m=>!played(m)&&!m.postponed)?'Следующий':'')}</span></div>${ms.map(line).join('')}</section>`:''}).join('')}</div>`}).join('');
+  return `<div class="stack"><div class="circles">${circles.map(c=>`<div>${c?`<span class="soft">Круг ${c}</span>`:''}<div class="pills" role="group" aria-label="${c?`Туры круга ${c}`:'Выбор тура'}">${D.rounds.map((x,i)=>x.circle===c?`<button type="button" class="rn" data-a="round" data-i="${i}" aria-pressed="${i===gameRound}" aria-label="${esc(x.name)}">${esc(x.name.replace(/^Тур /,''))}</button>`:'').join('')}</div></div>`).join('')}</div>
+  <div class="h" style="margin:8px 0 0"><h2>${esc(r.name)}</h2><span class="soft">${esc(fmtDate(r.date))}</span></div>
+  ${r.matches.length?`<div class="games">${r.matches.map(game).join('')}</div>`:'<p class="empty">Матчей в этом туре пока нет.</p>'}
+  <div class="h" style="margin:32px 0 0;flex-wrap:wrap"><h2>Календарь</h2><label class="ct"><select id="calteam" aria-label="Команда"><option value="">Все команды</option>${options(calTeam,false)}</select></label></div>${cal}</div>`;
+}
+function viewStats(){const g=players('goals'),a=players('assists');
+  return `<div class="stack"><div class="two">${star(g[0],'Больше всех голов')}${star(a[0],'Больше всех передач')}</div><div class="two"><section class="card"><div class="h"><h2>Голы</h2></div>${plist(g,'goals')}</section><section class="card"><div class="h"><h2>Передачи</h2></div>${plist(a,'assists')}</section></div></div>`}
+function viewTeams(){
+  const st=standings();
+  return `<div class="tgrid">${st.map((s,i)=>`<article class="tc" ${tv(s.t)}>${crest(s.t,'ghost')}${crest(s.t)}<div><h3>${esc(s.t.name)}</h3><p class="nick">${esc(s.t.owner||'Без игрока')}${s.t.owner?`<button type="button" data-a="copy" data-i="${esc(s.t.id)}" aria-label="Скопировать ник ${esc(s.t.owner)}">${COPY}<span aria-live="polite"></span></button>`:''}</p><div class="nums"><div><b>${i+1}</b><span>место</span></div><div><b>${s.p}</b><span>${plural(s.p,'очко','очка','очков')}</span></div><div><b>${s.gf}:${s.ga}</b><span>мячи</span></div></div></div></article>`).join('')||'<p class="empty">Команд пока нет.</p>'}</div>`;
+}
+const footer=()=>{const c=D.footballers.filter(f=>f.photo&&f.credit);return c.length?`<footer><details><summary>Авторы фотографий, кадры обрезаны</summary><ul>${c.map(f=>`<li>${esc(f.name)}: ${/^https:\/\//.test(f.source)?`<a href="${esc(f.source)}" target="_blank" rel="noopener">${esc(f.credit)}</a>`:esc(f.credit)}</li>`).join('')}</ul></details></footer>`:''};
+
+/* ---------- управление: открывается по адресу #admin ---------- */
+const options=(sel,all=true)=>D.teams.filter(t=>all||!t.withdrawn).map(t=>`<option value="${esc(t.id)}" data-img="${esc(t.logo)}" ${t.id===sel?'selected':''}>${esc(t.name)}</option>`).join('');
+const inp=(p,val,label,attr='')=>`<label>${label}<input data-p="${p}" value="${esc(val)}" ${attr}></label>`;
+const act=(a,text,cls='',i='',extra='')=>`<button type="button" class="${cls}" data-a="${a}" data-i="${i}" ${extra}>${text}</button>`;
+function admMatches(){
+  cur=Math.min(cur,Math.max(0,D.rounds.length-1));const r=D.rounds[cur];
+  const num=(p,v,l,cls='',t='goal')=>`<input class="${cls}" data-p="${p}" data-t="${t}" type="number" min="0" max="99" inputmode="numeric" value="${v??''}" aria-label="${l}">`;
+  const side=(m,i,k)=>`<div class="st"><small class="soft">${esc(team(m[k==='homeStats'?'home':'away'])?.name||'Команда')}: футболист, голы, передачи</small>${m[k].map((s,j)=>{const p=`rounds.${cur}.matches.${i}.${k}.${j}.`;return `<div class="sr"><input data-p="${p}player" value="${esc(s.player)}" list="names" aria-label="Футболист">${num(p+'goals',s.goals,'Голы','','pts')}${num(p+'assists',s.assists,'Передачи','','pts')}${act('delStat','×','del',`${i}.${k}.${j}`,'aria-label="Убрать футболиста"')}</div>`}).join('')}<div>${act('addStat','Добавить футболиста','',`${i}.${k}`)}</div></div>`;
+  return `<datalist id="names">${D.footballers.map(f=>`<option value="${esc(f.name)}">`).join('')}</datalist>${r?`<div class="row"><label>Тур<select id="pick">${D.rounds.map((x,i)=>`<option value="${i}" ${i===cur?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>${inp(`rounds.${cur}.name`,r.name,'Название')}${inp(`rounds.${cur}.date`,r.date,'Дата','type="date"')}</div>
+  ${r.matches.map((m,i)=>{const p=`rounds.${cur}.matches.${i}.`,sel=(k,l)=>`<select data-p="${p+k}" aria-label="${l}"><option value="">Не выбрана</option>${options(m[k])}</select>`;
+    return `<div class="card me"><div class="em">${sel('home','Первая команда')}${num(p+'homeGoals',m.homeGoals,'Голы первой команды','g1')}${num(p+'awayGoals',m.awayGoals,'Голы второй команды','g2')}${sel('away','Вторая команда')}</div><div class="two">${side(m,i,'homeStats')}${side(m,i,'awayStats')}</div><div class="h" style="margin:0;flex-wrap:wrap"><label class="check"><input type="checkbox" data-p="${p}technical" ${m.technical?'checked':''}>Техническое поражение</label><label class="check"><input type="checkbox" data-p="${p}postponed" ${m.postponed?'checked':''}>Перенесён</label>${act('delMatch','Удалить матч','del',i)}</div></div>`}).join('')||'<p class="empty">Матчей в этом туре нет.</p>'}`:'<p class="empty">Туров пока нет.</p>'}
+  <div class="row">${r?act('addMatch','Добавить матч'):''}${act('addRound','Добавить тур')}${r?act('delRound','Удалить тур','del'):''}</div>`;
+}
+const admTeams=()=>D.teams.map((t,i)=>`<div class="card"><div class="row">${inp(`teams.${i}.name`,t.name,'Название')}${inp(`teams.${i}.owner`,t.owner,'Участник')}<label>Эмблема<select data-p="teams.${i}.logo"><option value="">Нет</option>${CLUBS.map(([s,n])=>{const v=`img/clubs/${s}.png`;return `<option value="${v}" data-img="${v}" ${v===t.logo?'selected':''}>${esc(n)}</option>`}).join('')}${t.logo&&!CLUBS.some(c=>`img/clubs/${c[0]}.png`===t.logo)?`<option selected>${esc(t.logo)}</option>`:''}</select></label><label class="fit">Цвет<input type="color" data-p="teams.${i}.color" value="${t.color}"></label><label class="fit">Второй<input type="color" data-p="teams.${i}.color2" value="${t.color2}"></label>${act('delTeam','Удалить','del',i)}</div><label class="check" style="margin-top:12px"><input type="checkbox" data-p="teams.${i}.withdrawn" ${t.withdrawn?'checked':''}>Снялась с турнира: не показывать в таблице и командах</label></div>`).join('')+`<div>${act('addTeam','Добавить команду')}</div>`;
+const admPhotos=()=>`<p class="soft">Положите файл в папку img/players и укажите путь, например img/players/yamal.jpg. Имя должно совпадать с именем в матчах.</p>${D.footballers.map((f,i)=>`<div class="row">${inp(`footballers.${i}.name`,f.name,'Футболист')}${inp(`footballers.${i}.photo`,f.photo,'Файл с фото')}${inp(`footballers.${i}.credit`,f.credit,'Автор фото')}${act('delPhoto','Удалить','del',i)}</div>`).join('')}<div>${act('addPhoto','Добавить футболиста')}</div>`;
+const admInfo=()=>{const t=D.tournament;return `<div class="row">${inp('tournament.title',t.title,'Название турнира')}${inp('tournament.pointsWin',t.pointsWin,'Очков за победу','type="number" min="0" max="99" data-t="pts"')}${inp('tournament.pointsDraw',t.pointsDraw,'Очков за ничью','type="number" min="0" max="99" data-t="pts"')}</div>`};
+const token=()=>sessionStorage.getItem('fc-token')||'';
+function repoCfg(){let c={};try{c=JSON.parse(localStorage.getItem('fc-repo'))||{}}catch{}
+  const h=/^([^.]+)\.github\.io$/.exec(location.hostname),p=location.pathname.split('/').filter(x=>x&&!x.endsWith('.html'));
+  return {repo:c.repo??(h?`${h[1]}/${p[0]||h[1]+'.github.io'}`:''),branch:c.branch??'main',path:c.path??DATA_URL}}
+function admPublish(){const c=repoCfg();
+  return `<p>Бесплатно и без сервера: кнопка «Сохранить на сайт» записывает изменения прямо в репозиторий GitHub. Для этого нужен токен.</p>
+  <div class="row"><label>Репозиторий<input id="repo" value="${esc(c.repo)}" placeholder="логин/репозиторий" autocomplete="off"></label><label>Ветка<input id="branch" value="${esc(c.branch)}"></label><label>Путь к файлу<input id="path" value="${esc(c.path)}"></label></div>
+  <label>Токен GitHub<input id="token" type="password" autocomplete="off" placeholder="${token()?'Токен введён, действует до закрытия вкладки':'github_pat_…'}"></label>
+  <div class="row">${act('connect',busy?'Проверяю…':'Подключить','main','',busy?'disabled':'')}${token()?act('forget','Забыть токен'):''}</div>
+  <details><summary>Где взять токен</summary><ol><li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">создание токена на GitHub</a> (fine-grained).</li><li>В Repository access выберите только репозиторий турнира.</li><li>В Permissions дайте Contents: Read and write.</li><li>Скопируйте токен сюда. Никому его не отправляйте и не кладите в репозиторий.</li></ol></details>
+  <div class="row">${act('download','Скачать данные')}${act('import','Загрузить данные из файла')}</div>`}
+function viewAdmin(){
+  const S={matches:['Матчи',admMatches],teams:['Команды',admTeams],photos:['Фото',admPhotos],info:['Турнир',admInfo],publish:['Публикация',admPublish]};
+  return `<div class="adm"><h2>Управление</h2>${local?'<p class="soft">Страница открыта с диска, поэтому здесь копия данных, встроенная в index.html.</p>':''}<div class="pills">${Object.entries(S).map(([k,v])=>`<button type="button" data-a="sec" data-i="${k}" aria-pressed="${k===sec}">${v[0]}</button>`).join('')}</div>${S[sec][1]()}</div>`;
+}
+
+/* ---------- выпадающий список поверх обычного select ---------- */
+let closeList=null, listId=0;
+function dropdown(sel){
+  const box=document.createElement('span'),b=document.createElement('button'),ul=document.createElement('ul'),id='list'+(++listId),opts=[...sel.options];
+  const label=sel.getAttribute('aria-label')||[...(sel.closest('label')?.childNodes||[])].filter(n=>n.nodeType===3).map(n=>n.data).join('').trim();
+  box.className='sel';b.type='button';if(sel.id)b.id=sel.id+'-b';
+  b.setAttribute('role','combobox');b.setAttribute('aria-haspopup','listbox');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',id);
+  ul.id=id;ul.hidden=true;ul.setAttribute('role','listbox');ul.setAttribute('aria-label',label);
+  const row=o=>(o.dataset.img?`<img src="${esc(o.dataset.img)}" alt="">`:'')+`<span>${esc(o.textContent)}</span>`;
+  let on=0,typed='',timer;
+  const show=()=>{const o=sel.selectedOptions[0];b.innerHTML=(o?row(o):'<span></span>')+'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';b.setAttribute('aria-label',`${label}: ${o?.textContent||''}`)};
+  const mark=i=>{on=Math.max(0,Math.min(opts.length-1,i));[...ul.children].forEach((li,k)=>li.classList.toggle('on',k===on));const li=ul.children[on];if(!li)return;b.setAttribute('aria-activedescendant',li.id);
+    if(li.offsetTop<ul.scrollTop)ul.scrollTop=li.offsetTop-6;else if(li.offsetTop+li.offsetHeight>ul.scrollTop+ul.clientHeight)ul.scrollTop=li.offsetTop+li.offsetHeight-ul.clientHeight+6};
+  const close=()=>{ul.hidden=true;b.setAttribute('aria-expanded','false');b.removeAttribute('aria-activedescendant');closeList=null};
+  const open=()=>{closeList?.();ul.innerHTML=opts.map((o,i)=>`<li id="${id}-${i}" role="option" aria-selected="${o.selected}">${row(o)}</li>`).join('');ul.hidden=false;ul.style.maxHeight='';
+    const q=b.getBoundingClientRect(),nav=$('nav').getBoundingClientRect(),low=nav.top>innerHeight/2?nav.top:innerHeight,down=low-q.bottom-20,up=q.top-(nav.top>innerHeight/2?70:90),flip=down<Math.min(ul.offsetHeight,220)&&up>down;
+    ul.classList.toggle('up',flip);ul.style.maxHeight=Math.max(140,Math.min(320,flip?up:down))+'px';b.setAttribute('aria-expanded','true');closeList=close;mark(sel.selectedIndex)};
+  const pick=i=>{close();if(i===sel.selectedIndex)return;sel.selectedIndex=i;show();sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))};
+  b.addEventListener('click',()=>ul.hidden?open():close());
+  ul.addEventListener('mousedown',e=>e.preventDefault());
+  ul.addEventListener('click',e=>{e.preventDefault();const li=e.target.closest('li');if(li)pick([...ul.children].indexOf(li))});
+  ul.addEventListener('mousemove',e=>{const li=e.target.closest('li');if(li&&!li.classList.contains('on'))mark([...ul.children].indexOf(li))});
+  b.addEventListener('keydown',e=>{const k=e.key,shut=ul.hidden;
+    if(k==='Tab'){if(!shut)close();return}
+    if(k==='Escape'){if(!shut){e.preventDefault();close()}return}
+    if(k==='Enter'||k===' '&&!typed){e.preventDefault();shut?open():pick(on);return}
+    const step={ArrowDown:on+1,ArrowUp:on-1,Home:0,End:opts.length-1,PageDown:on+7,PageUp:on-7}[k];
+    if(step!==undefined){e.preventDefault();shut?open():mark(step);return}
+    if(k.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();if(shut)open();typed+=k.toLowerCase();clearTimeout(timer);timer=setTimeout(()=>{typed=''},700);const i=opts.findIndex(o=>o.textContent.toLowerCase().startsWith(typed));if(i>=0)mark(i)}});
+  b.addEventListener('blur',()=>{if(!ul.hidden)close()});
+  sel.before(box);box.append(b,sel,ul);show();
+}
+
+/* ---------- отрисовка ---------- */
+const V={home:viewHome,games:viewGames,stats:viewStats,teams:viewTeams,admin:viewAdmin};
+const tab=()=>{const h=location.hash.slice(1);return Object.hasOwn(V,h)?h:'home'};
+function render(){
+  for(const a of document.querySelectorAll('nav a'))a.hash==='#'+tab()?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  if(!D){app.innerHTML=`<div class="card"><h2>Не удалось загрузить данные</h2><p style="margin:12px 0">${esc(loadError)}</p>${act('reload','Повторить')}</div>`;return}
+  closeList=null;document.title=$('#title').textContent=D.tournament.title;app.innerHTML=V[tab()]()+(tab()==='admin'?'':footer());document.querySelectorAll('main select').forEach(dropdown);status();
+}
+function status(){
+  const b=$('#bar'),d=dirty();b.hidden=!(d||msg||conflict);if(b.hidden)return;
+  b.innerHTML=`<div class="w"><span role="status">${esc(conflict?'На GitHub уже есть более новые данные. Какую версию оставить?':msg||'Есть несохранённые изменения')}</span>${conflict?act('takeRemote','Версию с GitHub')+act('force','Мою версию','main'):d?act('revert','Отменить')+act('download','Скачать')+act('save',busy?'Сохраняю…':'Сохранить на сайт','main','',busy?'disabled':''):act('hide','Закрыть')}</div>`;
+}
+
+/* ---------- GitHub ---------- */
+const enc64=s=>{let b='';for(const x of new TextEncoder().encode(s))b+=String.fromCharCode(x);return btoa(b)};
+const dec64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function gh(body){
+  const c=repoCfg();if(!/^[\w.-]+\/[\w.-]+$/.test(c.repo))throw new Error('Укажите репозиторий в виде логин/репозиторий.');
+  let u=`https://api.github.com/repos/${c.repo}/contents/${c.path.split('/').map(encodeURIComponent).join('/')}`;
+  if(!body)u+='?ref='+encodeURIComponent(c.branch);
+  let r;try{r=await fetch(u,{method:body?'PUT':'GET',cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token(),'X-GitHub-Api-Version':'2022-11-28'},body:body&&JSON.stringify({...body,branch:c.branch})})}
+  catch{throw new Error('Нет связи с GitHub. Проверьте интернет и попробуйте ещё раз.')}
+  if(r.ok)return r.json();
+  throw new Error({401:'GitHub не принял токен. Проверьте, что он скопирован целиком и не истёк.',403:'У токена нет права записи. Нужно Contents: Read and write.',404:'GitHub не нашёл файл. Проверьте репозиторий, ветку, путь и доступ токена к репозиторию.',409:'Файл только что изменился на GitHub. Нажмите «Сохранить на сайт» ещё раз.',422:'GitHub отклонил запись. Проверьте название ветки.'}[r.status]||`GitHub ответил ошибкой ${r.status}. Попробуйте позже.`);
+}
+async function remote(){const f=await gh();let x;try{x=normalize(JSON.parse(dec64(f.content)))}catch{throw new Error('Файл на GitHub повреждён или это не данные турнира.')}return {data:x,sha:f.sha}}
+async function run(fn){if(busy)return;busy=true;msg=null;status();try{await fn()}catch(e){msg=e.message}busy=false;if(tab()==='admin'&&sec==='publish')render();else status()}
+const save=force=>run(async()=>{
+  if(!token()){sec='publish';location.hash='admin';render();msg='Чтобы сохранять на сайт, введите токен GitHub и нажмите «Подключить».';return}
+  const r=await remote();
+  if(!force&&JSON.stringify(r.data)!==base){conflict=r;return}
+  const snap=JSON.stringify(D);
+  await gh({message:'Обновление данных турнира',content:enc64(JSON.stringify(D,null,2)+'\n'),sha:r.sha});
+  base=snap;msg='Сохранено. На сайте изменения обычно появляются через пару минут.';
+});
+const connect=()=>run(async()=>{
+  const r=await remote();
+  if(dirty()){if(JSON.stringify(r.data)!==base)conflict=r;else msg='GitHub подключён. Теперь можно сохранить изменения.'}
+  else{setData(r.data);local=false;msg='GitHub подключён, загружены свежие данные.'}
+});
+
+
+/* ---------- действия ---------- */
+const stat=i=>{const [m,k,j]=i.split('.');return [D.rounds[cur].matches[m][k],+j]};
+const A={
+  round:i=>{gameRound=i},sec:i=>{sec=i},hide:()=>{msg=null},reload:()=>{load()},save:()=>{save()},
+  revert:()=>{if(confirm('Отменить все несохранённые изменения?')){D=JSON.parse(base);msg=null}},
+  force:()=>{conflict=null;save(true)},takeRemote:()=>{setData(conflict.data);conflict=null;local=false;msg='Загружена версия с GitHub.'},
+  download:()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)+'\n'],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='tournament.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)},
+  import:()=>{$('#file').click()},
+  connect:()=>{localStorage.setItem('fc-repo',JSON.stringify({repo:$('#repo').value.trim(),branch:$('#branch').value.trim()||'main',path:$('#path').value.trim().replace(/^\/+/,'')||DATA_URL}));const t=$('#token').value.trim();if(t)sessionStorage.setItem('fc-token',t);if(token())connect();else msg='Введите токен GitHub.'},
+  forget:()=>{sessionStorage.removeItem('fc-token');msg='Токен удалён из браузера.'},
+  addMatch:()=>{D.rounds[cur].matches.push({home:'',away:'',homeGoals:null,awayGoals:null,technical:false,postponed:false,homeStats:[],awayStats:[]})},
+  delMatch:i=>{const m=D.rounds[cur].matches[i];if(!played(m)||confirm('Удалить матч вместе со счётом?'))D.rounds[cur].matches.splice(i,1)},
+  addStat:i=>{stat(i)[0].push({player:'',goals:0,assists:0})},delStat:i=>{const [l,j]=stat(i);l.splice(j,1)},
+  addRound:()=>{D.rounds.push({name:`Тур ${D.rounds.length+1}`,date:'',circle:D.rounds.at(-1)?.circle||0,matches:[]});cur=D.rounds.length-1},
+  delRound:()=>{if(confirm(`Удалить «${D.rounds[cur].name}» со всеми матчами?`))D.rounds.splice(cur,1)},
+  addTeam:()=>{D.teams.push({id:uid(),name:'Новая команда',owner:'',color:'#3b5bdb',color2:'#1c1c40',logo:'',withdrawn:false})},
+  delTeam:i=>{const t=D.teams[i],n=D.rounds.reduce((k,r)=>k+r.matches.filter(m=>m.home===t.id||m.away===t.id).length,0);if(confirm(`Удалить команду «${t.name}»?`+(n?` Вместе с ней удалятся её матчи: ${n}.`:''))){D.teams.splice(i,1);for(const r of D.rounds)r.matches=r.matches.filter(m=>m.home!==t.id&&m.away!==t.id)}},
+  addPhoto:()=>{D.footballers.push({name:'',photo:'',credit:'',source:''})},delPhoto:i=>{D.footballers.splice(i,1)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const i=b.dataset.i;if(b.dataset.a==='copy'){copyNick(b,team(i)?.owner||'');return}A[b.dataset.a](/^\d+$/.test(i)?+i:i);if(b.dataset.a!=='download'&&b.dataset.a!=='import')render()});
+document.addEventListener('input',e=>{const el=e.target,p=el.dataset.p;if(!p)return;
+  const k=p.split('.'),last=k.pop(),o=k.reduce((o,x)=>o[x],D),t=el.dataset.t;
+  o[last]=el.type==='checkbox'?el.checked:t==='goal'?goals(el.value):t==='pts'?goals(el.value)??0:el.value;msg=null;status()});
+document.addEventListener('change',e=>{const el=e.target;
+  if(el.id==='calteam'){calTeam=el.value;const y=scrollY;render();scrollTo(0,y);$('#calteam-b').focus({preventScroll:true})}
+  else if(el.id==='pick'){cur=+el.value;render();$('#pick-b').focus()}
+  else if(el.dataset.t){el.value=goals(el.value)??(el.dataset.t==='pts'?0:'')}
+  else if(el.id==='file'&&el.files[0]){const f=el.files[0];el.value='';f.text().then(s=>{const x=normalize(JSON.parse(s));if(dirty()&&!confirm('Заменить несохранённые изменения данными из файла?'))return;if(local)setData(x);else D=x;local=false;msg='Файл загружен.';render()}).catch(()=>{msg='Не получилось прочитать файл. Нужен JSON с данными турнира.';status()})}
+});
+document.addEventListener('pointerdown',e=>{if(closeList&&!e.target.closest('.sel'))closeList()});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+addEventListener('beforeunload',e=>{if(dirty())e.preventDefault()});
+
+async function load(){
+  if(local){setData(JSON.parse($('#demo').textContent));render();return}
+  if(token()){try{setData((await remote()).data);render();return}catch(e){msg=e.message}}
+  try{const r=await fetch(DATA_URL,{cache:'no-cache'});if(!r.ok)throw new Error(`Файл ${DATA_URL} не найден или недоступен (${r.status}).`);
+    let x;try{x=JSON.parse(await r.text())}catch{throw new Error(`В файле ${DATA_URL} ошибка: это не правильный JSON.`)}setData(x)}
+  catch(e){D=null;loadError=e instanceof TypeError?'Нет связи с сайтом. Проверьте интернет.':e.message}
+  render();
+}
+load();
+}
+</script>
+</body>
+</html>
