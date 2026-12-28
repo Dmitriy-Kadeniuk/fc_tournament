@@ -39,7 +39,7 @@ main{padding-block:12px 64px}
 .big i{font-style:normal;opacity:.45;margin-inline:.04em}
 .tag{display:inline-block;background:#ffffff24;border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px}
 .sc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 32px;font-size:15px}
-.sc ul:last-child{text-align:right}.sc li{padding:2px 0}.sc span{color:#ffffffbd}
+.nb{white-space:nowrap}.sc ul:last-child{text-align:right}.sc li{padding:2px 0}.sc span{color:#ffffffbd}
 .star{position:relative;overflow:hidden;border-radius:36px;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;min-height:450px;background:linear-gradient(170deg,var(--a),color-mix(in srgb,var(--b) 75%,#000))}
 .star>img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 15%;z-index:-2}
 .star::after{content:"";position:absolute;inset:35% 0 0;z-index:-1;background:linear-gradient(transparent,color-mix(in srgb,var(--b) 45%,#000) 80%)}
@@ -109,10 +109,11 @@ input[type=number]{appearance:textfield;-moz-appearance:textfield;text-align:cen
 @media(max-width:700px){main{padding-bottom:110px}.pl{grid-template-columns:18px 48px minmax(0,1fr) auto;gap:12px}header .w{height:58px}.w{padding-inline:14px}
 nav{position:fixed;z-index:6;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));background:#25252d;box-shadow:0 12px 40px #000a}nav a{flex:1 1 auto;text-align:center;padding-inline:6px;font-size:14px}
 header{backdrop-filter:none;background:var(--bg)}#bar{bottom:84px}
-.hero{min-height:390px;padding:22px 16px;border-radius:28px}.star{border-radius:28px}.card{padding:20px 16px;border-radius:24px}.duel{gap:8px}.sc{gap:8px 14px;font-size:14px}
-.game{padding:20px 14px}.game .duel img{height:64px}.game .big{font-size:44px}
+.hero{min-height:390px;padding:22px 16px;border-radius:28px}.star{border-radius:28px}.card{padding:20px 16px;border-radius:24px}.duel{gap:8px}.sc{gap:8px 14px;font-size:14px}.sc.one{grid-template-columns:minmax(0,1fr)}.sc.one ul:empty{display:none}.duel{align-items:start}.duel .big{line-height:84px}
+.game{padding:20px 14px}.game .duel img{height:64px}.game .duel .big{font-size:44px;line-height:64px}
 th,td{padding-inline:3px;font-size:14px}.club{gap:10px}.club img{height:34px;width:26px}.fc{display:none}
 .em{grid-template-columns:minmax(0,1fr) 60px}.em .sel{grid-column:1}.em .g1{grid-area:1/2}.em .g2{grid-area:2/2}}
+@media(max-width:360px){.duel{gap:4px}.duel h3{font-size:15px}.duel p{font-size:12px}.hero .big{font-size:46px}.hero,.game{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -180,8 +181,9 @@ const avatar=p=>{const s=photo(p.name);return s?`<img class="av" ${tv(p.t)} src=
 const club=t=>`<div class="club">${crest(t)}<span><b>${esc(t?.name||'Не выбрана')}</b><span>${esc(t?.owner||'Без игрока')}</span></span></div>`;
 function scorers(m){
   if(!played(m)||m.technical)return '';
-  const side=(l,g)=>{const n=g-l.reduce((s,p)=>s+p.goals,0);return '<ul>'+l.filter(p=>p.player&&(p.goals||p.assists)).map(p=>`<li><b>${esc(p.player)}</b> <span>${[p.goals&&count(p.goals,'гол','гола','голов'),p.assists&&count(p.assists,'передача','передачи','передач')].filter(Boolean).join(', ')}</span></li>`).join('')+(n>0&&l.length?`<li><span>Автор не указан: ${count(n,'гол','гола','голов')}</span></li>`:'')+'</ul>'};
-  return m.homeStats.length||m.awayStats.length?`<div class="sc">${side(m.homeStats,m.homeGoals)}${side(m.awayStats,m.awayGoals)}</div>`:'';
+  const one=!m.awayGoals&&!m.awayStats.length||!m.homeGoals&&!m.homeStats.length;
+  const side=(l,g)=>{const n=g-l.reduce((s,p)=>s+p.goals,0);return '<ul>'+l.filter(p=>p.player&&(p.goals||p.assists)).map(p=>`<li><b>${esc(p.player)}</b> <span>${[p.goals&&count(p.goals,'гол','гола','голов'),p.assists&&count(p.assists,'передача','передачи','передач')].filter(Boolean).map(x=>`<span class="nb">${x}</span>`).join(', ')}</span></li>`).join('')+(n>0&&l.length?`<li><span>Автор не указан: ${count(n,'гол','гола','голов')}</span></li>`:'')+'</ul>'};
+  return m.homeStats.length||m.awayStats.length?`<div class="sc${one?' one':''}">${side(m.homeStats,m.homeGoals)}${side(m.awayStats,m.awayGoals)}</div>`:'';
 }
 const duel=m=>{const h=team(m.home),a=team(m.away),s=t=>`<div>${crest(t)}<h3>${esc(t?.name||'Не выбрана')}</h3><p>${esc(t?.withdrawn?'Снялся с турнира':t?.owner||'Без игрока')}</p></div>`;
   return `<div class="duel">${s(h)}<div class="big">${played(m)?`${m.homeGoals}<i>:</i>${m.awayGoals}`:'<i>vs</i>'}</div>${s(a)}</div>`};
