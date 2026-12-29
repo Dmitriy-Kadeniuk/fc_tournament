@@ -144,33 +144,33 @@
     },
     {
       "name": "Александер Исак",
-      "photo": "",
-      "credit": "",
-      "source": ""
+      "photo": "img/players/isak.jpg",
+      "credit": "Bryan Berlin, CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alexander_Isak_France_v_Sweden_6.30.26-043.jpg"
     },
     {
       "name": "Хулиан Альварес",
-      "photo": "",
-      "credit": "",
-      "source": ""
+      "photo": "img/players/alvarez.jpg",
+      "credit": "Bryan Berlin, CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Julian_Alvarez_Argentina_v_Spain_19_July_2026-173_%28cropped%29.jpg"
     },
     {
       "name": "Ли Кан Ин",
-      "photo": "",
-      "credit": "",
-      "source": ""
+      "photo": "img/players/leekangin.jpg",
+      "credit": "Republic of Korea from Seoul, Republic of Korea, CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lee_Kang-in_-_2022_%2852551771501%29_%28cropped%29.jpg"
     },
     {
       "name": "Джулиано Симеоне",
-      "photo": "",
-      "credit": "",
-      "source": ""
+      "photo": "img/players/simeone.jpg",
+      "credit": "Bryan Berlin, CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Giuliano_Simeone_Argentina_v_Egypt_7_July_2026-043.jpg"
     },
     {
       "name": "Джонни Кардозо",
-      "photo": "",
-      "credit": "",
-      "source": ""
+      "photo": "img/players/cardoso.jpg",
+      "credit": "Bryan Berlin, CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Johnny_Cardoso_USMNT_v_Belgium_Mar_28_2026-115_%28cropped%29.jpg"
     },
     {
       "name": "Пабло Барриос",
@@ -181,13 +181,13 @@
     {
       "name": "Маркус Рэшфорд",
       "photo": "img/players/rashford.jpg",
-      "credit": "Wikimedia Commons, автор и лицензия по ссылке",
+      "credit": "Bryan Berlin, CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Marcus_Rashford_England_v_Ghana_23_June_2026-036.jpg"
     },
     {
       "name": "Рафинья",
       "photo": "img/players/raphinha.jpg",
-      "credit": "Wikimedia Commons, автор и лицензия по ссылке",
+      "credit": "Bryan Berlin, CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Raphinha_Brazil_V_Morocco_13_June_2026-133_%28cropped%29.jpg"
     },
     {
@@ -235,13 +235,13 @@
     {
       "name": "Жоао Канселу",
       "photo": "img/players/cancelo.jpg",
-      "credit": "Wikimedia Commons, автор и лицензия по ссылке",
+      "credit": "Bryan Berlin, CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Cancelo_USMNT_v_Portugal_Mar_31_2026-30_%28cropped%29.jpg"
     },
     {
       "name": "Жюль Кунде",
       "photo": "img/players/kounde.jpg",
-      "credit": "Wikimedia Commons, автор и лицензия по ссылке",
+      "credit": "Bryan Berlin, CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Jules_Kounde_France_v_Senegal_16_June_2026-449_%28cropped%29.jpg"
     }
   ],
