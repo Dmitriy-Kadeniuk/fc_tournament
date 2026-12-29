@@ -143,6 +143,42 @@
       "source": "https://commons.wikimedia.org/wiki/File:Enzo_Fernandez_Argentina_v_Egypt_7_July_2026-127_%28cropped%29.jpg"
     },
     {
+      "name": "Александер Исак",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Хулиан Альварес",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Ли Кан Ин",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Джулиано Симеоне",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Джонни Кардозо",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Пабло Барриос",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
       "name": "Маркус Рэшфорд",
       "photo": "img/players/rashford.jpg",
       "credit": "Wikimedia Commons, автор и лицензия по ссылке",
@@ -371,11 +407,44 @@
         {
           "home": "liv",
           "away": "atm",
-          "homeGoals": null,
-          "awayGoals": null,
+          "homeGoals": 3,
+          "awayGoals": 7,
           "technical": false,
-          "homeStats": [],
-          "awayStats": []
+          "homeStats": [
+            {
+              "player": "Александер Исак",
+              "goals": 3,
+              "assists": 0
+            }
+          ],
+          "awayStats": [
+            {
+              "player": "Хулиан Альварес",
+              "goals": 7,
+              "assists": 0
+            },
+            {
+              "player": "Ли Кан Ин",
+              "goals": 0,
+              "assists": 3
+            },
+            {
+              "player": "Джулиано Симеоне",
+              "goals": 0,
+              "assists": 1
+            },
+            {
+              "player": "Джонни Кардозо",
+              "goals": 0,
+              "assists": 1
+            },
+            {
+              "player": "Пабло Барриос",
+              "goals": 0,
+              "assists": 1
+            }
+          ],
+          "postponed": false
         },
         {
           "home": "mu",
