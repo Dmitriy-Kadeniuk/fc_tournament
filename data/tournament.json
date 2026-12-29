@@ -243,6 +243,36 @@
       "photo": "img/players/kounde.jpg",
       "credit": "Bryan Berlin, CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Jules_Kounde_France_v_Senegal_16_June_2026-449_%28cropped%29.jpg"
+    },
+    {
+      "name": "Фабиан Руис",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Флориан Вирц",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Вирджил ван Дейк",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Брэдли Баркола",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Доминик Собослаи",
+      "photo": "",
+      "credit": "",
+      "source": ""
     }
   ],
   "rounds": [
@@ -677,11 +707,59 @@
         {
           "home": "psg",
           "away": "liv",
-          "homeGoals": null,
-          "awayGoals": null,
+          "homeGoals": 4,
+          "awayGoals": 4,
           "technical": false,
-          "homeStats": [],
-          "awayStats": []
+          "homeStats": [
+            {
+              "player": "Хвича Кварацхелия",
+              "goals": 2,
+              "assists": 2
+            },
+            {
+              "player": "Усман Дембеле",
+              "goals": 1,
+              "assists": 1
+            },
+            {
+              "player": "Дезире Дуэ",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "player": "Фабиан Руис",
+              "goals": 0,
+              "assists": 1
+            }
+          ],
+          "awayStats": [
+            {
+              "player": "Александер Исак",
+              "goals": 2,
+              "assists": 0
+            },
+            {
+              "player": "Флориан Вирц",
+              "goals": 1,
+              "assists": 1
+            },
+            {
+              "player": "Вирджил ван Дейк",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "player": "Брэдли Баркола",
+              "goals": 0,
+              "assists": 1
+            },
+            {
+              "player": "Доминик Собослаи",
+              "goals": 0,
+              "assists": 1
+            }
+          ],
+          "postponed": false
         }
       ],
       "circle": 1
