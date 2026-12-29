@@ -246,33 +246,33 @@
     },
     {
       "name": "Фабиан Руис",
-      "photo": "",
-      "credit": "",
-      "source": ""
+      "photo": "img/players/fabianruiz.jpg",
+      "credit": "Bryan Berlin, CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fabian_Ruiz_Argentina_v_Spain_19_July_2026-315_%28cropped%29.jpg"
     },
     {
       "name": "Флориан Вирц",
-      "photo": "",
-      "credit": "",
-      "source": ""
+      "photo": "img/players/wirtz.jpg",
+      "credit": "Bryan Berlin, CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Florian_Wirtz_Ecuador_v_Germany_25_June_2026-181_%28cropped%29.jpg"
     },
     {
       "name": "Вирджил ван Дейк",
-      "photo": "",
-      "credit": "",
-      "source": ""
+      "photo": "img/players/vandijk.jpg",
+      "credit": "@cfcunofficial, CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Virgil_van_Dijk_2019.jpg"
     },
     {
       "name": "Брэдли Баркола",
-      "photo": "",
-      "credit": "",
-      "source": ""
+      "photo": "img/players/barcola.jpg",
+      "credit": "Bryan Berlin, CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bradley_Barcola_France_v_Spain_7.24.26-112_%28cropped%29.jpg"
     },
     {
       "name": "Доминик Собослаи",
-      "photo": "",
-      "credit": "",
-      "source": ""
+      "photo": "img/players/szoboszlai.jpg",
+      "credit": "Timmy96, CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dominik_Szoboszlai_04012026_%281%29.jpg"
     }
   ],
   "rounds": [
