@@ -143,6 +143,18 @@
       "source": "https://commons.wikimedia.org/wiki/File:Enzo_Fernandez_Argentina_v_Egypt_7_July_2026-127_%28cropped%29.jpg"
     },
     {
+      "name": "Маркус Рэшфорд",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Рафинья",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
       "name": "Жереми Доку",
       "photo": "img/players/doku.jpg",
       "credit": "Bryan Berlin, CC BY-SA 4.0",
@@ -356,11 +368,44 @@
         {
           "home": "mu",
           "away": "barca",
-          "homeGoals": null,
-          "awayGoals": null,
+          "homeGoals": 8,
+          "awayGoals": 3,
           "technical": false,
-          "homeStats": [],
-          "awayStats": []
+          "homeStats": [
+            {
+              "player": "Брайан Мбемо",
+              "goals": 5,
+              "assists": 1
+            },
+            {
+              "player": "Маркус Рэшфорд",
+              "goals": 2,
+              "assists": 4
+            },
+            {
+              "player": "Матеус Кунья",
+              "goals": 0,
+              "assists": 1
+            }
+          ],
+          "awayStats": [
+            {
+              "player": "Рафинья",
+              "goals": 1,
+              "assists": 2
+            },
+            {
+              "player": "Фермин Лопес",
+              "goals": 1,
+              "assists": 1
+            },
+            {
+              "player": "Карим Адейеми",
+              "goals": 1,
+              "assists": 0
+            }
+          ],
+          "postponed": false
         },
         {
           "home": "mc",
