@@ -489,11 +489,39 @@
         {
           "home": "psg",
           "away": "mu",
-          "homeGoals": null,
-          "awayGoals": null,
+          "homeGoals": 4,
+          "awayGoals": 5,
           "technical": false,
-          "homeStats": [],
-          "awayStats": []
+          "homeStats": [
+            {
+              "player": "Усман Дембеле",
+              "goals": 2,
+              "assists": 0
+            },
+            {
+              "player": "Хвича Кварацхелия",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "player": "Жоао Невеш",
+              "goals": 1,
+              "assists": 0
+            }
+          ],
+          "awayStats": [
+            {
+              "player": "Брайан Мбемо",
+              "goals": 4,
+              "assists": 0
+            },
+            {
+              "player": "Матеус Кунья",
+              "goals": 1,
+              "assists": 0
+            }
+          ],
+          "postponed": false
         },
         {
           "home": "barca",
