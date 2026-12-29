@@ -195,6 +195,18 @@
       "photo": "img/players/neves.jpg",
       "credit": "Bryan Berlin, CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Neves_USMNT_v_Portugal_Mar_31_2026-18_%28cropped%29.jpg"
+    },
+    {
+      "name": "Жоао Канселу",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Жюль Кунде",
+      "photo": "",
+      "credit": "",
+      "source": ""
     }
   ],
   "rounds": [
@@ -526,11 +538,38 @@
         {
           "home": "barca",
           "away": "liv",
-          "homeGoals": null,
-          "awayGoals": null,
+          "homeGoals": 6,
+          "awayGoals": 0,
           "technical": false,
-          "homeStats": [],
-          "awayStats": []
+          "homeStats": [
+            {
+              "player": "Ламин Ямаль",
+              "goals": 5,
+              "assists": 0
+            },
+            {
+              "player": "Фермин Лопес",
+              "goals": 1,
+              "assists": 1
+            },
+            {
+              "player": "Рафинья",
+              "goals": 0,
+              "assists": 3
+            },
+            {
+              "player": "Жоао Канселу",
+              "goals": 0,
+              "assists": 1
+            },
+            {
+              "player": "Жюль Кунде",
+              "goals": 0,
+              "assists": 1
+            }
+          ],
+          "awayStats": [],
+          "postponed": false
         },
         {
           "home": "atm",
