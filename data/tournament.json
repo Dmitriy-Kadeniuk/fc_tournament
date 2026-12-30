@@ -246,15 +246,15 @@
     },
     {
       "name": "Алекс Баэна",
-      "photo": "",
-      "credit": "",
-      "source": ""
+      "photo": "img/players/baena.jpg",
+      "credit": "Bryan Berlin, CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alex_Baena_France_v_Spain_7.24.26-024.jpg"
     },
     {
       "name": "Фил Фоден",
-      "photo": "",
-      "credit": "",
-      "source": ""
+      "photo": "img/players/foden.jpg",
+      "credit": "Steffen Prößdorf, CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2023-10-04_Fu%C3%9Fball%2C_M%C3%A4nner%2C_UEFA_Champions_League%2C_RB_Leipzig_-_Manchester_City_FC_1DX_2613_%28Phil_Foden%29.jpg"
     },
     {
       "name": "Фабиан Руис",
