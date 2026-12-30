@@ -285,6 +285,30 @@
       "photo": "img/players/szoboszlai.jpg",
       "credit": "Timmy96, CC0",
       "source": "https://commons.wikimedia.org/wiki/File:Dominik_Szoboszlai_04012026_%281%29.jpg"
+    },
+    {
+      "name": "Адемола Лукман",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Вильян Пачо",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Витинья",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Дро Фернандес",
+      "photo": "",
+      "credit": "",
+      "source": ""
     }
   ],
   "rounds": [
@@ -859,11 +883,59 @@
         {
           "home": "atm",
           "away": "psg",
-          "homeGoals": null,
-          "awayGoals": null,
+          "homeGoals": 2,
+          "awayGoals": 6,
           "technical": false,
-          "homeStats": [],
-          "awayStats": []
+          "homeStats": [
+            {
+              "player": "Хулиан Альварес",
+              "goals": 2,
+              "assists": 0
+            },
+            {
+              "player": "Адемола Лукман",
+              "goals": 0,
+              "assists": 1
+            },
+            {
+              "player": "Джулиано Симеоне",
+              "goals": 0,
+              "assists": 1
+            }
+          ],
+          "awayStats": [
+            {
+              "player": "Усман Дембеле",
+              "goals": 4,
+              "assists": 1
+            },
+            {
+              "player": "Фабиан Руис",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "player": "Вильян Пачо",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "player": "Витинья",
+              "goals": 0,
+              "assists": 2
+            },
+            {
+              "player": "Магнес Аклиуш",
+              "goals": 0,
+              "assists": 2
+            },
+            {
+              "player": "Дро Фернандес",
+              "goals": 0,
+              "assists": 1
+            }
+          ],
+          "postponed": false
         }
       ],
       "circle": 2
