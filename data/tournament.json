@@ -245,6 +245,18 @@
       "source": "https://commons.wikimedia.org/wiki/File:Jules_Kounde_France_v_Senegal_16_June_2026-449_%28cropped%29.jpg"
     },
     {
+      "name": "Алекс Баэна",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
+      "name": "Фил Фоден",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
       "name": "Фабиан Руис",
       "photo": "img/players/fabianruiz.jpg",
       "credit": "Bryan Berlin, CC0",
@@ -673,11 +685,69 @@
         {
           "home": "atm",
           "away": "mc",
-          "homeGoals": null,
-          "awayGoals": null,
+          "homeGoals": 3,
+          "awayGoals": 9,
           "technical": false,
-          "homeStats": [],
-          "awayStats": []
+          "homeStats": [
+            {
+              "player": "Хулиан Альварес",
+              "goals": 2,
+              "assists": 0
+            },
+            {
+              "player": "Ли Кан Ин",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "player": "Джулиано Симеоне",
+              "goals": 0,
+              "assists": 1
+            },
+            {
+              "player": "Алекс Баэна",
+              "goals": 0,
+              "assists": 1
+            }
+          ],
+          "awayStats": [
+            {
+              "player": "Эрлинг Холанд",
+              "goals": 4,
+              "assists": 1
+            },
+            {
+              "player": "Райан Шерки",
+              "goals": 2,
+              "assists": 1
+            },
+            {
+              "player": "Фил Фоден",
+              "goals": 2,
+              "assists": 0
+            },
+            {
+              "player": "Антуан Семеньо",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "player": "Илиман Ндиай",
+              "goals": 0,
+              "assists": 2
+            },
+            {
+              "player": "Энцо Фернандес",
+              "goals": 0,
+              "assists": 2
+            },
+            {
+              "player": "Жереми Доку",
+              "goals": 0,
+              "assists": 1
+            }
+          ],
+          "postponed": false
         }
       ],
       "circle": 1
