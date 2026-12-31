@@ -990,11 +990,54 @@
         {
           "home": "psg",
           "away": "barca",
-          "homeGoals": null,
-          "awayGoals": null,
+          "homeGoals": 8,
+          "awayGoals": 4,
           "technical": false,
-          "homeStats": [],
-          "awayStats": []
+          "homeStats": [
+            {
+              "player": "Усман Дембеле",
+              "goals": 5,
+              "assists": 3
+            },
+            {
+              "player": "Хвича Кварацхелия",
+              "goals": 1,
+              "assists": 2
+            },
+            {
+              "player": "Дезире Дуэ",
+              "goals": 1,
+              "assists": 1
+            },
+            {
+              "player": "Вильян Пачо",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "player": "Фабиан Руис",
+              "goals": 0,
+              "assists": 1
+            }
+          ],
+          "awayStats": [
+            {
+              "player": "Карим Адейеми",
+              "goals": 2,
+              "assists": 2
+            },
+            {
+              "player": "Рафинья",
+              "goals": 2,
+              "assists": 1
+            },
+            {
+              "player": "Ламин Ямаль",
+              "goals": 0,
+              "assists": 1
+            }
+          ],
+          "postponed": false
         },
         {
           "home": "mc",
