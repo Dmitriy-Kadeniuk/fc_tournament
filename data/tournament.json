@@ -792,11 +792,54 @@
         {
           "home": "mc",
           "away": "barca",
-          "homeGoals": null,
-          "awayGoals": null,
+          "homeGoals": 5,
+          "awayGoals": 2,
           "technical": false,
-          "homeStats": [],
-          "awayStats": []
+          "homeStats": [
+            {
+              "player": "Эрлинг Холанд",
+              "goals": 4,
+              "assists": 0
+            },
+            {
+              "player": "Райан Шерки",
+              "goals": 1,
+              "assists": 2
+            },
+            {
+              "player": "Антуан Семеньо",
+              "goals": 0,
+              "assists": 2
+            },
+            {
+              "player": "Фил Фоден",
+              "goals": 0,
+              "assists": 1
+            }
+          ],
+          "awayStats": [
+            {
+              "player": "Карим Адейеми",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "player": "Ламин Ямаль",
+              "goals": 1,
+              "assists": 0
+            },
+            {
+              "player": "Рафинья",
+              "goals": 0,
+              "assists": 1
+            },
+            {
+              "player": "Фермин Лопес",
+              "goals": 0,
+              "assists": 1
+            }
+          ],
+          "postponed": false
         },
         {
           "home": "psg",
