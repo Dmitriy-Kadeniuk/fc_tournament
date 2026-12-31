@@ -257,6 +257,12 @@
       "source": "https://commons.wikimedia.org/wiki/File:2023-10-04_Fu%C3%9Fball%2C_M%C3%A4nner%2C_UEFA_Champions_League%2C_RB_Leipzig_-_Manchester_City_FC_1DX_2613_%28Phil_Foden%29.jpg"
     },
     {
+      "name": "Бруну Фернандеш",
+      "photo": "",
+      "credit": "",
+      "source": ""
+    },
+    {
       "name": "Фабиан Руис",
       "photo": "img/players/fabianruiz.jpg",
       "credit": "Bryan Berlin, CC BY-SA 4.0",
@@ -783,11 +789,33 @@
         {
           "home": "mu",
           "away": "atm",
-          "homeGoals": null,
-          "awayGoals": null,
+          "homeGoals": 10,
+          "awayGoals": 0,
           "technical": false,
-          "homeStats": [],
-          "awayStats": []
+          "homeStats": [
+            {
+              "player": "Маркус Рэшфорд",
+              "goals": 4,
+              "assists": 1
+            },
+            {
+              "player": "Брайан Мбемо",
+              "goals": 3,
+              "assists": 5
+            },
+            {
+              "player": "Матеус Кунья",
+              "goals": 3,
+              "assists": 0
+            },
+            {
+              "player": "Бруну Фернандеш",
+              "goals": 0,
+              "assists": 1
+            }
+          ],
+          "awayStats": [],
+          "postponed": false
         },
         {
           "home": "mc",
